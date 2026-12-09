@@ -4,12 +4,12 @@
   var E = window.Engine
   var CHAPTERS = window.CHAPTERS
   var STORAGE_KEY = 'threshold.state.v1'
-  var TOOL_OBJECTS = ['呼吸', '手心', '一个词', '一片叶子', '一个问题']
-  var TOOL_DURATIONS = [1, 3, 5]
+  var TOOL_OBJECTS = ['一颗种子', '一株植物', '一块矿石', '一句清晰的话']
+  var TOOL_DURATIONS = [3, 5, 10]
   var REVIEW_PROMPTS = [
-    { key: 'evening', kicker: '第 1 步 · 睡前', title: '今天最后发生的一件小事', placeholder: '关灯前最后一个动作、最后一句话、最后一个念头。' },
-    { key: 'afternoon', kicker: '第 2 步 · 往前', title: '今天有哪一刻，注意力被带走了？', placeholder: '一次走神、一阵烦躁、一个没忍住刷手机的时刻。' },
-    { key: 'morning', kicker: '第 3 步 · 最早', title: '今天醒来后的第一个念头', placeholder: '想不起来就写「记不清」，也算一条。' }
+    { key: 'evening', kicker: '第 1 步 · 牵动', title: '今天最牵动我的一件事', placeholder: '只写发生了什么、我当时怎么反应，先不写评价。' },
+    { key: 'afternoon', kicker: '第 2 步 · 念头', title: '今天反复出现的一个念头', placeholder: '一句担心、一个比较、一个没放下的画面。' },
+    { key: 'morning', kicker: '第 3 步 · 小事', title: '今天一件我几乎没注意到的小事', placeholder: '光线的变化、别人的一个动作、一次呼吸。' }
   ]
 
   var app = document.getElementById('app')
@@ -142,9 +142,9 @@
 
     app.innerHTML = '' +
       '<section class="hero">' +
-      '<p class="kicker">8 节 · 约 45 分钟 · 纯本地</p>' +
+      '<p class="kicker">8 节 · 约 50 分钟 · 纯本地</p>' +
       '<h1><span>门槛</span><span>练习</span></h1>' +
-      '<p class="lead">把《超越生死门》里的修习，落成每天做得到的小动作：专注一分钟，睡前倒序回看一天，再守住几条内在的规矩。</p>' +
+      '<p class="lead">按《超越生死门》原书章节，把敬畏、内在宁静、种子观想与七条条件，落成每天五分钟做得到的小练习。</p>' +
       '</section>' +
 
       '<section class="card progress-card">' +
@@ -155,8 +155,8 @@
 
       '<button class="dark-card" data-act="open-tool">' +
       '<span class="dark-eyebrow">今天想练哪一样？</span>' +
-      '<span class="dark-title">定心，或者把一天倒着走一遍</span>' +
-      '<span class="dark-meta">定心工具 · 专注计时 → 倒序复盘 → 留下一笔记录</span>' +
+      '<span class="dark-title">让心停在一处，或旁观今天</span>' +
+      '<span class="dark-meta">定心工具 · 五分钟停留 → 旁观回顾 → 留下一笔记录</span>' +
       '<span class="dark-cta">打开工具 →</span>' +
       '</button>' +
 
@@ -289,9 +289,9 @@
         '<div class="practice">' +
         '<h2>' + esc(step.title) + '</h2>' +
         (step.body ? '<p>' + esc(step.body) + '</p>' : '') +
-        '<div class="speak-sentence">' + esc(step.object || '呼吸') + '</div>' +
+        '<div class="speak-sentence">' + esc(step.object || '一颗种子') + '</div>' +
         '<button class="btn btn-warm" data-act="lesson-focus" data-seconds="' + (step.seconds || 60) + '"' +
-        ' data-object="' + esc(step.object || '呼吸') + '">' + esc(step.buttonText || '开始专注') + '</button>' +
+        ' data-object="' + esc(step.object || '一颗种子') + '">' + esc(step.buttonText || '开始停留') + '</button>' +
         (step.note ? '<p class="muted small">' + esc(step.note) + '</p>' : '') +
         '</div>'
     }
@@ -339,8 +339,8 @@
     return {
       mode: '',
       stage: 'intro',
-      object: '呼吸',
-      minutes: 3,
+      object: '一颗种子',
+      minutes: 5,
       remaining: 0,
       note: '',
       reviewIndex: 0,
@@ -355,23 +355,23 @@
       body = '' +
         '<p class="kicker">定心 · 大约 5 分钟</p>' +
         '<h1 class="tool-title">选一样，开始</h1>' +
-        '<p class="lead">两个最基础的练习。不用追求特殊感受，做完就好。</p>' +
+        '<p class="lead">书里的两个基础练习：让注意力停在一处；像旁观者一样回看今天。</p>' +
         '<button class="tool-card" data-act="tool-mode-focus">' +
         '<span class="tool-card-index">01</span>' +
-        '<span class="tool-card-main"><strong>专注</strong><span>选一个简单的对象，让注意力停在那里。</span></span>' +
+        '<span class="tool-card-main"><strong>停留</strong><span>一粒种子、一株植物，或一句清楚的话。</span></span>' +
         '<span class="tool-card-arrow">→</span>' +
         '</button>' +
         '<button class="tool-card" data-act="tool-mode-review">' +
         '<span class="tool-card-index">02</span>' +
-        '<span class="tool-card-main"><strong>倒序复盘</strong><span>从睡前往前，回看今天的三个时刻。</span></span>' +
+        '<span class="tool-card-main"><strong>旁观回顾</strong><span>把今天的事当别人的事，安静地看一遍。</span></span>' +
         '<span class="tool-card-arrow">→</span>' +
         '</button>' +
         '<p class="muted small center">如果此刻情绪很重，可以只做一分钟，或者改天再来。</p>'
     } else if (tool.stage === 'focus-setup') {
       body = '' +
-        '<p class="kicker">专注 · 第 1 步</p>' +
-        '<h1 class="tool-title">把注意力放在什么上？</h1>' +
-        '<p class="field-label">专注对象</p>' +
+        '<p class="kicker">停留 · 第 1 步</p>' +
+        '<h1 class="tool-title">让注意力停在哪里？</h1>' +
+        '<p class="field-label">对象</p>' +
         '<div class="chips">' + TOOL_OBJECTS.map(function (item) {
           return '<button class="chip ' + (tool.object === item ? 'active' : '') + '" data-act="tool-object" data-value="' + esc(item) + '">' + esc(item) + '</button>'
         }).join('') + '</div>' +
@@ -379,18 +379,18 @@
         '<div class="chips">' + TOOL_DURATIONS.map(function (item) {
           return '<button class="chip ' + (tool.minutes === item ? 'active' : '') + '" data-act="tool-minutes" data-value="' + item + '">' + item + ' 分钟</button>'
         }).join('') + '</div>' +
-        '<button class="btn btn-primary" data-act="tool-focus-start">开始专注</button>' +
+        '<button class="btn btn-primary" data-act="tool-focus-start">开始停留</button>' +
         '<p class="muted small center">走神了就回来。回来本身，就是练习。</p>'
     } else if (tool.stage === 'focus-run') {
       body = '' +
-        '<p class="kicker">专注 · ' + esc(tool.object) + '</p>' +
+        '<p class="kicker">停留 · ' + esc(tool.object) + '</p>' +
         '<h1 class="tool-title center">只做这一件事</h1>' +
         '<div class="breathe-wrap"><div class="breathe-circle"><span id="tool-count">' + formatTime(tool.remaining) + '</span></div></div>' +
-        '<p class="lead center">让「' + esc(tool.object) + '」留在心里。发现走神，就轻轻回来，不必自责。</p>' +
+        '<p class="lead center">让「' + esc(tool.object) + '」安静地留在心里。发现走神，就轻轻回来，不必自责。</p>' +
         '<button class="btn btn-ghost" data-act="tool-focus-end">提前结束</button>'
     } else if (tool.stage === 'focus-done') {
       body = '' +
-        '<p class="kicker">专注 · 结束</p>' +
+        '<p class="kicker">停留 · 结束</p>' +
         '<h1 class="tool-title">刚才，注意力去了哪里？</h1>' +
         '<p class="lead">随便写一句。写不出来，留空也可以。</p>' +
         '<textarea class="textarea" rows="4" maxlength="400" placeholder="例如：一直在想工作；后来安静了一会儿；数了几次呼吸。" data-field="tool-focus-note">' + esc(tool.note) + '</textarea>' +
@@ -409,7 +409,7 @@
     } else if (tool.stage === 'review-done') {
       var filled = REVIEW_PROMPTS.filter(function (item) { return (tool.review[item.key] || '').trim() })
       body = '' +
-        '<p class="kicker">倒序复盘 · 收束</p>' +
+        '<p class="kicker">旁观回顾 · 收束</p>' +
         '<h1 class="tool-title">今天的三个时刻</h1>' +
         (filled.length
           ? '<ul class="bullets">' + filled.map(function (item) {
@@ -510,7 +510,7 @@
   }
 
   function reviewText() {
-    var names = { evening: '睡前', afternoon: '往前', morning: '最早' }
+    var names = { evening: '牵动', afternoon: '念头', morning: '小事' }
     return REVIEW_PROMPTS.filter(function (item) {
       return (tool.review[item.key] || '').trim()
     }).map(function (item) {
@@ -524,7 +524,7 @@
       toast('至少写一条，再保存')
       return
     }
-    var log = E.addLog(state, { kind: 'review', title: '倒序复盘', note: note })
+    var log = E.addLog(state, { kind: 'review', title: '旁观回顾', note: note })
     if (!log) {
       toast('记录失败，请重试')
       return
@@ -539,8 +539,8 @@
     var remaining = seconds
     var total = seconds
     openModal({
-      title: object + ' · ' + total + ' 秒',
-      body: '<div class="breathe-wrap modal-breathe"><div class="breathe-circle"><span id="modal-focus-count">' + total + '</span></div></div>' +
+      title: object + ' · ' + formatTime(total),
+      body: '<div class="breathe-wrap modal-breathe"><div class="breathe-circle"><span id="modal-focus-count">' + formatTime(total) + '</span></div></div>' +
         '<p class="center muted">把注意力放在「' + esc(object) + '」上。走神了就轻轻回来。</p>',
       actions: [{ label: '结束', act: 'modal-close' }]
     })
@@ -554,14 +554,14 @@
         toast('时间到。回来就好。')
         return
       }
-      if (el) el.textContent = String(remaining)
+      if (el) el.textContent = formatTime(remaining)
     }, 1000)
   }
 
   /* ---------- 记录 ---------- */
 
-  var MANUAL_TITLES = ['专注练习', '倒序复盘', '读了一节', '其他']
-  var KIND_LABELS = { focus: '专注', review: '复盘', note: '手记' }
+  var MANUAL_TITLES = ['停留练习', '旁观回顾', '读了一节', '其他']
+  var KIND_LABELS = { focus: '停留', review: '回顾', note: '手记' }
 
   function renderLog() {
     var stats = E.logStats(state)
@@ -589,7 +589,7 @@
       '<section class="stats">' +
       '<div class="stat"><strong>' + stats.total + '</strong><span>全部记录</span></div>' +
       '<div class="stat"><strong>' + stats.week + '</strong><span>近 7 天</span></div>' +
-      '<div class="stat"><strong>' + stats.focusMinutes + '</strong><span>专注分钟</span></div>' +
+      '<div class="stat"><strong>' + stats.focusMinutes + '</strong><span>停留分钟</span></div>' +
       '<div class="stat"><strong>' + stats.streak + '</strong><span>连续天数</span></div>' +
       '</section>' +
 
@@ -639,9 +639,9 @@
   /* ---------- 计划 ---------- */
 
   var GOALS = [
-    { value: 'focus', label: '先练专注' },
-    { value: 'review', label: '先练倒序复盘' },
-    { value: 'both', label: '专注和复盘都练' },
+    { value: 'focus', label: '先练停留' },
+    { value: 'review', label: '先练旁观回顾' },
+    { value: 'both', label: '两样都练' },
     { value: 'unsure', label: '还没想好' }
   ]
   var ANCHOR_TIMES = [
@@ -651,14 +651,13 @@
     { value: 'flexible', label: '不固定' }
   ]
   var DISCIPLINES = [
-    '说话前先停一秒',
-    '不急着下判断',
-    '对小事保持敬意',
-    '遇事不慌，先看清',
-    '不为自己找借口',
-    '不把练习当炫耀',
-    '允许别人不同意',
-    '每天留一点安静'
+    '照顾身心',
+    '把自己看作整体的一环',
+    '重视念头与感受',
+    '从内在立身',
+    '决定了就坚持',
+    '对所得心怀感谢',
+    '让以上贯通日常'
   ]
 
   function goalLabel(value) {
@@ -698,12 +697,12 @@
         return '<button class="chip ' + (plan.anchorTime === item.value ? 'active' : '') + '" data-act="plan-time" data-value="' + item.value + '">' + item.label + '</button>'
       }).join('') + '</div>' +
       '<input class="input mt" value="' + esc(plan.anchorPlace) + '" placeholder="例如：床头、阳台、通勤的地铁上" data-field="plan-place">' +
-      '<p class="muted small">同一个时间、同一个地点，身体会更快记住。</p>' +
+      '<p class="muted small">书里说，五分钟就够；关键是每天在同一个时间停下来。</p>' +
       '</section>' +
 
       '<section class="card">' +
-      '<h2>这一周的三条内修戒律</h2>' +
-      '<p class="muted small">最多选三条。选太多，等于没选。</p>' +
+      '<h2>这一周先练的三条条件</h2>' +
+      '<p class="muted small">来自书里的七条条件，最多选三条。选太多，等于没选。</p>' +
       '<div class="chips">' + DISCIPLINES.map(function (value) {
         return '<button class="chip ' + (plan.disciplines.indexOf(value) >= 0 ? 'active' : '') + '" data-act="plan-discipline" data-value="' + esc(value) + '">' + esc(value) + '</button>'
       }).join('') + '</div>' +
@@ -807,11 +806,11 @@
 
   function renderAbout() {
     var principles = [
-      { title: '这是一套阅读陪伴', body: '《超越生死门》是鲁道夫·史丹勒的早期代表作。本练习把书里提到的专注、倒序复盘、内在戒律等修习，改写成今天就能做的动作，不摘录原文，也不复述其中的形而上主张。' },
-      { title: '练习先于相信', body: '你不需要先接受灵视、业力或死后意识这些说法，才能做这些练习。先练一分钟专注、睡前回看一天，看看它对你的生活有没有帮助，再决定要不要继续读。' },
+      { title: '按原书章节重述', body: '这套练习按《超越生死门》原书的章节顺序取八个单元（部分相邻章节合并）：敬畏、内在宁静、冥想、准备、控制念头与感受、启蒙、七条条件、门槛与守护者。中文为本页原创重述，不摘录原文，也不采用他人的笔记、书评或摘要。' },
+      { title: '练习先于相信', body: '你不需要先接受书里关于灵视、业力或死后意识的说法，才能做这些练习。先试五分钟的停留与旁观回看，看看它对你的生活有没有帮助，再决定要不要继续读书。' },
       { title: '不追求神秘体验', body: '把注意力练稳、把一天看清楚，本身就是收获。如果练习让你越来越想追求特殊感受，反而要停下来检查方向。' },
-      { title: '纪律是护栏，不是评分', body: '书里强调的说话、判断、行动上的分寸，可以当作内在卫生。做到了不加分，做不到也不定罪，看见之后再回来。' },
-      { title: '回到生活才算数', body: '练习不该让你脱离日常。能好好吃饭、睡觉、工作，能和身边的人相处，比任何体验都更能说明方向是对的。' },
+      { title: '条件不是评分', body: '书里的七条条件是修习的土壤，不是道德分数。要求的是努力的方向，不是完美。做到了不骄傲，做不到也不定罪。' },
+      { title: '回到生活才算数', body: '书中反复说明：修习不改变你的外部职责，也不该让你脱离日常。能好好吃饭、睡觉、工作，能和身边的人相处，比任何体验都更能说明方向是对的。' },
       { title: '专业帮助是负责', body: '如果你有精神疾病史、正在服药，或近期经历重大丧失，开始这类内观练习前，先和医生或心理咨询师聊一聊。自助练习不能替代诊断和治疗。' }
     ]
     var notList = [
@@ -829,10 +828,7 @@
     ]
     var references = [
       '魯道夫·史丹勒（Rudolf Steiner）著，潘定凱編譯：《超越生死門：高等靈界知識與修證法門》，琉璃光，2008。ISBN 9789578840331。',
-      'Rudolf Steiner. Knowledge of the Higher Worlds and Its Attainment (GA 10). 1904–1905.',
-      '豆瓣读书条目：https://book.douban.com/subject/3794437/',
-      '百度百科条目：超越生死门：高等灵界知识与修证法门。',
-      'SoBrief: How to Know Higher Worlds — summary of concentration and the reverse review of the day.'
+      'Rudolf Steiner. Knowledge of the Higher Worlds and Its Attainment (GA 10), 1904/1918. 本章节练习依据该书原文章节重述；英文原文可查 Rudolf Steiner Archive（rsarchive.org）所收 GA 10。'
     ]
 
     app.innerHTML = '' +

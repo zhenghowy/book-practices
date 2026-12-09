@@ -233,9 +233,9 @@
 
   function planText(state) {
     var goals = {
-      focus: '先练专注',
-      review: '先练倒序复盘',
-      both: '专注和复盘都练',
+      focus: '先练停留',
+      review: '先练旁观回顾',
+      both: '两样都练',
       unsure: '还没想好，先试试'
     }
     var times = { morning: '早晨', noon: '午间', evening: '睡前', flexible: '不固定' }
@@ -247,7 +247,7 @@
       '我带着的问题：' + (plan.question || '还没填写'),
       '固定时间：' + (times[plan.anchorTime] || '还没选择'),
       '固定地点：' + (plan.anchorPlace || '还没填写'),
-      '这一周的三条内修戒律：' + (plan.disciplines.length ? plan.disciplines.join('、') : '还没选择'),
+      '这一周先练的三条条件：' + (plan.disciplines.length ? plan.disciplines.join('、') : '还没选择'),
       '提醒自己的一句话：' + (plan.motto || '还没填写'),
       '',
       '门槛练习 · 本地生成'
