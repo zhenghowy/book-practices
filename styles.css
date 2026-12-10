@@ -22,6 +22,10 @@
   --arahant-soft: #f0e7d8;
   --triggers: #c45e28;
   --triggers-soft: #f8e8dc;
+  --jiese: #7a3d58;
+  --jiese-soft: #f6e8ee;
+  --leyutang: #1f6b63;
+  --leyutang-soft: #e5f1ef;
   --radius: 24px;
 }
 
@@ -228,6 +232,16 @@ ul {
 .triggers {
   --accent: var(--triggers);
   --accent-soft: var(--triggers-soft);
+}
+
+.jiese {
+  --accent: var(--jiese);
+  --accent-soft: var(--jiese-soft);
+}
+
+.leyutang {
+  --accent: var(--leyutang);
+  --accent-soft: var(--leyutang-soft);
 }
 
 .card-top {
