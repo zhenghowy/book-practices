@@ -20,6 +20,8 @@
   --sedona-soft: #e7f0ed;
   --arahant: #6b4e2e;
   --arahant-soft: #f0e7d8;
+  --triggers: #c45e28;
+  --triggers-soft: #f8e8dc;
   --radius: 24px;
 }
 
@@ -221,6 +223,11 @@ ul {
 .arahant {
   --accent: var(--arahant);
   --accent-soft: var(--arahant-soft);
+}
+
+.triggers {
+  --accent: var(--triggers);
+  --accent-soft: var(--triggers-soft);
 }
 
 .card-top {
