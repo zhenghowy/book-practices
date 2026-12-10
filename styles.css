@@ -14,6 +14,8 @@
   --smoke-soft: #f0e7d8;
   --threshold: #3e4a6b;
   --threshold-soft: #e9ebf3;
+  --happier: #c96a4a;
+  --happier-soft: #faeee8;
   --radius: 24px;
 }
 
@@ -200,6 +202,11 @@ ul {
 .threshold {
   --accent: var(--threshold);
   --accent-soft: var(--threshold-soft);
+}
+
+.happier {
+  --accent: var(--happier);
+  --accent-soft: var(--happier-soft);
 }
 
 .card-top {
