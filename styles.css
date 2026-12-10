@@ -16,6 +16,8 @@
   --threshold-soft: #e9ebf3;
   --happier: #c96a4a;
   --happier-soft: #faeee8;
+  --sedona: #4a6b63;
+  --sedona-soft: #e7f0ed;
   --radius: 24px;
 }
 
@@ -207,6 +209,11 @@ ul {
 .happier {
   --accent: var(--happier);
   --accent-soft: var(--happier-soft);
+}
+
+.sedona {
+  --accent: var(--sedona);
+  --accent-soft: var(--sedona-soft);
 }
 
 .card-top {
