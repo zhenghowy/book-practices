@@ -18,6 +18,8 @@
   --happier-soft: #faeee8;
   --sedona: #4a6b63;
   --sedona-soft: #e7f0ed;
+  --arahant: #6b4e2e;
+  --arahant-soft: #f0e7d8;
   --radius: 24px;
 }
 
@@ -214,6 +216,11 @@ ul {
 .sedona {
   --accent: var(--sedona);
   --accent-soft: var(--sedona-soft);
+}
+
+.arahant {
+  --accent: var(--arahant);
+  --accent-soft: var(--arahant-soft);
 }
 
 .card-top {
