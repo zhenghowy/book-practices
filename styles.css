@@ -28,6 +28,8 @@
   --stoicism-soft: #e7f0ef;
   --mindful: #3c5a4c;
   --mindful-soft: #e6efe9;
+  --will: #3f4a63;
+  --will-soft: #e7eaf2;
   --radius: 24px;
 }
 
@@ -249,6 +251,11 @@ ul {
 .mindful {
   --accent: var(--mindful);
   --accent-soft: var(--mindful-soft);
+}
+
+.will {
+  --accent: var(--will);
+  --accent-soft: var(--will-soft);
 }
 
 .card-top {
