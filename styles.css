@@ -26,6 +26,8 @@
   --leyutang-soft: #e5f1ef;
   --stoicism: #3f6b6a;
   --stoicism-soft: #e7f0ef;
+  --mindful: #3c5a4c;
+  --mindful-soft: #e6efe9;
   --radius: 24px;
 }
 
@@ -242,6 +244,11 @@ ul {
 .stoicism {
   --accent: var(--stoicism);
   --accent-soft: var(--stoicism-soft);
+}
+
+.mindful {
+  --accent: var(--mindful);
+  --accent-soft: var(--mindful-soft);
 }
 
 .card-top {
