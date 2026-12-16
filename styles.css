@@ -30,6 +30,8 @@
   --mindful-soft: #e6efe9;
   --will: #3f4a63;
   --will-soft: #e7eaf2;
+  --neijing: #8c3f32;
+  --neijing-soft: #f6e7e1;
   --radius: 24px;
 }
 
@@ -256,6 +258,11 @@ ul {
 .will {
   --accent: var(--will);
   --accent-soft: var(--will-soft);
+}
+
+.neijing {
+  --accent: var(--neijing);
+  --accent-soft: var(--neijing-soft);
 }
 
 .card-top {
