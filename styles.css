@@ -32,6 +32,14 @@
   --will-soft: #e7eaf2;
   --neijing: #8c3f32;
   --neijing-soft: #f6e7e1;
+  --atomic: #8a5a1c;
+  --atomic-soft: #f4ebda;
+  --mini: #5b6e2f;
+  --mini-soft: #eef1e1;
+  --compound: #b04a2a;
+  --compound-soft: #f8e7df;
+  --gtd3: #2f5d7c;
+  --gtd3-soft: #e2ecf3;
   --radius: 24px;
 }
 
@@ -263,6 +271,26 @@ ul {
 .neijing {
   --accent: var(--neijing);
   --accent-soft: var(--neijing-soft);
+}
+
+.atomic-habits {
+  --accent: var(--atomic);
+  --accent-soft: var(--atomic-soft);
+}
+
+.mini-habits {
+  --accent: var(--mini);
+  --accent-soft: var(--mini-soft);
+}
+
+.compound-effect {
+  --accent: var(--compound);
+  --accent-soft: var(--compound-soft);
+}
+
+.gtd3 {
+  --accent: var(--gtd3);
+  --accent-soft: var(--gtd3-soft);
 }
 
 .card-top {
