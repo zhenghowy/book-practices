@@ -52,6 +52,18 @@
   --stoic-joy-soft: #ebf0e4;
   --taisha: #5b4b7a;
   --taisha-soft: #ede9f4;
+  --qianxing: #8f4b2c;
+  --qianxing-soft: #f5e7df;
+  --eightfold: #a3621d;
+  --eightfold-soft: #f7e9d4;
+  --guanhuxi: #3d6b5a;
+  --guanhuxi-soft: #e2f0e9;
+  --workmind: #6b6a2f;
+  --workmind-soft: #efefd9;
+  --swami-rama: #5b4b8a;
+  --swami-rama-soft: #eae7f4;
+  --bufeixin: #3f5f7a;
+  --bufeixin-soft: #e3edf4;
   --radius: 24px;
 }
 
@@ -333,6 +345,36 @@ ul {
 .taisha {
   --accent: var(--taisha);
   --accent-soft: var(--taisha-soft);
+}
+
+.qianxing {
+  --accent: var(--qianxing);
+  --accent-soft: var(--qianxing-soft);
+}
+
+.eightfold {
+  --accent: var(--eightfold);
+  --accent-soft: var(--eightfold-soft);
+}
+
+.guanhuxi {
+  --accent: var(--guanhuxi);
+  --accent-soft: var(--guanhuxi-soft);
+}
+
+.workmind {
+  --accent: var(--workmind);
+  --accent-soft: var(--workmind-soft);
+}
+
+.swami-rama {
+  --accent: var(--swami-rama);
+  --accent-soft: var(--swami-rama-soft);
+}
+
+.bufeixin {
+  --accent: var(--bufeixin);
+  --accent-soft: var(--bufeixin-soft);
 }
 
 .card-top {
