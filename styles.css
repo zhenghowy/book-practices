@@ -40,6 +40,18 @@
   --compound-soft: #f8e7df;
   --gtd3: #2f5d7c;
   --gtd3-soft: #e2ecf3;
+  --energy: #3d7a5a;
+  --energy-soft: #e4f1e9;
+  --principles: #34506b;
+  --principles-soft: #e6edf3;
+  --naval: #2f6f6a;
+  --naval-soft: #e3f1ef;
+  --poor-charlies: #7a3f34;
+  --poor-charlies-soft: #f3e6e2;
+  --stoic-joy: #5a6b4a;
+  --stoic-joy-soft: #ebf0e4;
+  --taisha: #5b4b7a;
+  --taisha-soft: #ede9f4;
   --radius: 24px;
 }
 
@@ -291,6 +303,36 @@ ul {
 .gtd3 {
   --accent: var(--gtd3);
   --accent-soft: var(--gtd3-soft);
+}
+
+.energy-management {
+  --accent: var(--energy);
+  --accent-soft: var(--energy-soft);
+}
+
+.principles {
+  --accent: var(--principles);
+  --accent-soft: var(--principles-soft);
+}
+
+.naval {
+  --accent: var(--naval);
+  --accent-soft: var(--naval-soft);
+}
+
+.poor-charlies {
+  --accent: var(--poor-charlies);
+  --accent-soft: var(--poor-charlies-soft);
+}
+
+.stoic-joy {
+  --accent: var(--stoic-joy);
+  --accent-soft: var(--stoic-joy-soft);
+}
+
+.taisha {
+  --accent: var(--taisha);
+  --accent-soft: var(--taisha-soft);
 }
 
 .card-top {
