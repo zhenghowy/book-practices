@@ -64,6 +64,8 @@
   --swami-rama-soft: #eae7f4;
   --bufeixin: #3f5f7a;
   --bufeixin-soft: #e3edf4;
+  --trauma-addiction: #23565a;
+  --trauma-addiction-soft: #dfeeec;
   --radius: 24px;
 }
 
@@ -375,6 +377,11 @@ ul {
 .bufeixin {
   --accent: var(--bufeixin);
   --accent-soft: var(--bufeixin-soft);
+}
+
+.trauma-addiction {
+  --accent: var(--trauma-addiction);
+  --accent-soft: var(--trauma-addiction-soft);
 }
 
 .card-top {
