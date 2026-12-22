@@ -66,6 +66,12 @@
   --bufeixin-soft: #e3edf4;
   --trauma-addiction: #23565a;
   --trauma-addiction-soft: #dfeeec;
+  --qinmi: #9b5b6b;
+  --qinmi-soft: #f6e8ed;
+  --chaojia: #a85d3c;
+  --chaojia-soft: #f8eae0;
+  --feibao: #4c7a68;
+  --feibao-soft: #e5f0ea;
   --radius: 24px;
 }
 
@@ -382,6 +388,21 @@ ul {
 .trauma-addiction {
   --accent: var(--trauma-addiction);
   --accent-soft: var(--trauma-addiction-soft);
+}
+
+.qinmi {
+  --accent: var(--qinmi);
+  --accent-soft: var(--qinmi-soft);
+}
+
+.chaojia {
+  --accent: var(--chaojia);
+  --accent-soft: var(--chaojia-soft);
+}
+
+.feibao {
+  --accent: var(--feibao);
+  --accent-soft: var(--feibao-soft);
 }
 
 .card-top {
