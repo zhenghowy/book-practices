@@ -99,6 +99,26 @@
     window.scrollTo(0, 0)
   }
 
+  /* ---------- 完成后入群卡片 ---------- */
+  function wechatJoinCard () {
+    return '' +
+      '<div class="wechat-join" data-wechat-join>' +
+      '<img class="wechat-join-qr" src="../assets/wechat-qr.png" alt="微信二维码" width="118" height="118" loading="lazy">' +
+      '<div class="wechat-join-copy">' +
+      '<strong>加微信好友<br>入群交流</strong>' +
+      '<span>扫码添加，和一起练习的人交流心得、互相督促。</span>' +
+      '</div>' +
+      '</div>'
+  }
+
+  function mountWechatHome () {
+    if (app.querySelector('.wechat-join')) return
+    if (!E.getProgress(state).courseDone) return
+    var anchor = app.querySelector('.progress-card')
+    if (!anchor) return
+    anchor.insertAdjacentHTML('afterend', wechatJoinCard())
+  }
+
   function render() {
     if (route.name === 'lesson') renderLesson()
     else if (route.name === 'tool') renderTool()
@@ -107,6 +127,7 @@
     else if (route.name === 'about') renderAbout()
     else renderHome()
     updateNav(route.name)
+    if (route.name === 'home') mountWechatHome()
   }
 
   function updateNav(name) {
@@ -330,6 +351,7 @@
     var actions = isLast
       ? [{ label: '回首页', act: 'lesson-home', ghost: true }, { label: '去写计划', act: 'lesson-plan', primary: true }]
       : [{ label: '回首页', act: 'lesson-home', ghost: true }, { label: '下一节', act: 'next-lesson', primary: true }]
+    if (isLast) body += wechatJoinCard()
     openModal({ title: '这一节完成了', body: body, actions: actions })
   }
 

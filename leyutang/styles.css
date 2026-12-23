@@ -1335,3 +1335,52 @@ h2 {
   align-items: center;
   gap: 14px;
 }
+
+/* 完成后入群卡片 */
+.wechat-join {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 2px;
+  padding: 12px 14px;
+  background: #f7faf7;
+  border: 1px solid #dfe9e0;
+  border-radius: 16px;
+  text-align: left;
+}
+.wechat-join-qr {
+  flex: 0 0 auto;
+  display: block;
+  width: 118px;
+  height: 118px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e2ebe3;
+  border-radius: 12px;
+}
+.wechat-join-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.wechat-join-copy strong {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1f2b22;
+}
+.wechat-join-copy span {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #59665d;
+}
+@media (max-width: 380px) {
+  .wechat-join { gap: 11px; padding: 11px 12px; }
+  .wechat-join-qr { width: 100px; height: 100px; }
+  .wechat-join-copy strong { font-size: 14px; }
+  .wechat-join-copy span { font-size: 12px; }
+}
+@media print {
+  .wechat-join { break-inside: avoid; }
+}

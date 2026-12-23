@@ -125,7 +125,8 @@
       urgeLogs: [],
       completed: {},
       read: {},
-      last: null
+      last: null,
+      endSeen: null
     }
   }
   function normalize (o) {
@@ -338,6 +339,28 @@
       if (ui.urge.timer) { clearInterval(ui.urge.timer); ui.urge.timer = null }
       ui.urge.running = false; ui.urge.finished = false
     }
+  }
+
+  /* ---------- 完成后入群卡片 ---------- */
+  function wechatJoinCard () {
+    return '' +
+      '<div class="wechat-join" data-wechat-join>' +
+      '<img class="wechat-join-qr" src="../assets/wechat-qr.png" alt="微信二维码" width="118" height="118" loading="lazy">' +
+      '<div class="wechat-join-copy">' +
+      '<strong>加微信好友<br>入群交流</strong>' +
+      '<span>扫码添加，和一起练习的人交流心得、互相督促。</span>' +
+      '</div>' +
+      '</div>'
+  }
+  function endBlockHTML () {
+    return '<div class="end-card">' +
+      '<div class="end-kicker">35 章 · 全部完成</div>' +
+      '<div class="end-title">这条路，你一步步走完了。</div>' +
+      wechatJoinCard() +
+      '</div>'
+  }
+  function showEndModal () {
+    showModal('<h2>35 章练习全部完成</h2><p>这条路你走完了。这些练习会一直留在这台设备里，随时可以回来重看；如果某天又觉得不太稳，也可以从任何一章重新开始。</p>' + wechatJoinCard() + '<div class="modal-actions"><button type="button" class="btn btn-primary" data-act="modal-close">好，收下</button></div>')
   }
 
   /* ---------- 弹窗 / 求助 ---------- */
@@ -788,6 +811,7 @@
       '</div>'
     h += '<div class="crisis-strip"><div><strong>如果你有伤害自己或别人的念头：</strong>请立刻拨打 120 / 110，或去最近的急诊；不要独自待着。</div><div class="cs-links"><button type="button" class="btn btn-warm btn-sm" data-act="open-crisis">打开求助</button><a class="btn btn-ghost btn-sm" href="#/help">更多热线</a></div></div>'
     h += '<section class="home-section"><div class="sec-head"><h2>35 章，五段路</h2><span>完成 ' + done + ' / ' + TOTAL + ' 章</span></div>' + PARTS.map(renderPartBlock).join('') + '</section>'
+    if (done === TOTAL) h += '<div class="home-end" data-home-end>' + endBlockHTML() + '</div>'
     h += '<div class="home-note">这是一份自助练习，不是治疗，也不能替代医生、咨询师或危机干预。如果你正在用药（尤其是酒精、镇静类药物的戒断），请先咨询医生。你写下的所有内容只保存在这个浏览器的本地存储里，不会上传到任何地方。 <a href="#/about" style="text-decoration:underline">了解更多</a></div>'
     return h
   }
@@ -818,6 +842,7 @@
       if (CH[i].id === c.id - 1) prev = CH[i]
       if (CH[i].id === c.id + 1) next = CH[i]
     }
+    if (completedCount() === TOTAL) h += '<div class="ch-end" data-ch-end>' + endBlockHTML() + '</div>'
     h += '<nav class="pager">' + (prev ? '<a href="#/ch/' + prev.id + '">← 第 ' + prev.id + ' 章 · ' + esc(prev.short) + '</a>' : '<span></span>') + (next ? '<a href="#/ch/' + next.id + '">第 ' + next.id + ' 章 · ' + esc(next.short) + ' →</a>' : '<a href="#/handbook">去看练习手册 →</a>') + '</nav>'
     return h
   }
@@ -1219,6 +1244,13 @@
     var pill = document.querySelector('[data-cf-pill]')
     if (pill) { var d = chapterDone(c); pill.className = 'pill ' + (d ? 'ok' : 'warm'); pill.textContent = d ? '本章已完成' : '进行中' }
     var rd = document.querySelector('[data-act="toggle-read"]'); if (rd) rd.textContent = state.read[c.id] ? '已标记读完 ✓' : '标记为已读完'
+    var endEl = document.querySelector('[data-ch-end]')
+    if (completedCount() === TOTAL) {
+      if (!endEl) {
+        var foot = document.querySelector('.ch-footer')
+        if (foot) foot.insertAdjacentHTML('afterend', '<div class="ch-end" data-ch-end>' + endBlockHTML() + '</div>')
+      }
+    } else if (endEl && endEl.parentNode) endEl.parentNode.removeChild(endEl)
   }
   function rerenderStep (cid, sid) {
     var el = document.querySelector('[data-step="' + sid + '"]')
@@ -1230,9 +1262,18 @@
     el.outerHTML = renderStep(c.id, c.steps[idx], idx)
   }
   /* 点击类改动 → 重新渲染单个步骤（或工具箱面板），并同步进度 */
+  function maybeEndModal () {
+    if (completedCount() === TOTAL && !state.endSeen) {
+      state.endSeen = Date.now()
+      save()
+      showEndModal()
+    }
+  }
   function toastNewly (newly, msg) {
-    if (newly && newly.length) toast('第 ' + newly[0] + ' 章全部练习已完成')
-    else if (msg) toast(msg)
+    if (newly && newly.length) {
+      toast('第 ' + newly[0] + ' 章全部练习已完成')
+      maybeEndModal()
+    } else if (msg) toast(msg)
   }
   function afterStepAction (cid, sid, msg) {
     var newly = syncCompleted(); save()
@@ -1273,7 +1314,10 @@
     updateChapterChrome(cid)
     updateRailProgress()
     saveSoon()
-    if (newly.length) toast('第 ' + newly[0] + ' 章全部练习已完成')
+    if (newly.length) {
+      toast('第 ' + newly[0] + ' 章全部练习已完成')
+      maybeEndModal()
+    }
   }
 
   /* ================================================================

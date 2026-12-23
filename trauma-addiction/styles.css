@@ -580,3 +580,44 @@ h1, h2, h3, h4, p, ul, ol { margin: 0; }
   .seg-tabs { padding: 4px; gap: 3px; }
   .seg-tabs button { padding: 8px 11px; font-size: 12.5px; }
 }
+
+/* ---------- 完成后入群卡片 ---------- */
+.wechat-join {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 0 2px;
+  padding: 12px 14px;
+  background: #f6faf7;
+  border: 1px solid #d8e6df;
+  border-radius: 16px;
+  text-align: left;
+}
+.wechat-join-qr {
+  flex: 0 0 auto;
+  display: block;
+  width: 118px;
+  height: 118px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e2ebe3;
+  border-radius: 12px;
+}
+.wechat-join-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.wechat-join-copy strong { font-size: 15px; font-weight: 700; line-height: 1.4; color: #1f2b22; }
+.wechat-join-copy span { font-size: 12.5px; line-height: 1.65; color: #59665d; }
+.ch-end { margin: 22px 0 6px; }
+.home-end { margin: 26px 0 4px; }
+.end-card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-sm); }
+.end-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--primary); }
+.end-title { font-family: var(--serif); font-size: 18px; line-height: 1.5; margin: 4px 0; color: var(--ink); }
+.modal .wechat-join { margin-top: 14px; }
+@media (max-width: 380px) {
+  .wechat-join { gap: 11px; padding: 11px 12px; }
+  .wechat-join-qr { width: 100px; height: 100px; }
+  .wechat-join-copy strong { font-size: 14px; }
+  .wechat-join-copy span { font-size: 12px; }
+}
+@media print {
+  .wechat-join { break-inside: avoid; }
+}
