@@ -345,7 +345,7 @@
   function wechatJoinCard () {
     return '' +
       '<div class="wechat-join" data-wechat-join>' +
-      '<img class="wechat-join-qr" src="../assets/wechat-qr.png" alt="微信二维码" width="118" height="118" loading="lazy">' +
+      '<img class="wechat-join-qr" src="../assets/wechat-qr.png" alt="微信二维码" width="118" height="118">' +
       '<div class="wechat-join-copy">' +
       '<strong>加微信好友<br>入群交流</strong>' +
       '<span>扫码添加，和一起练习的人交流心得、互相督促。</span>' +
