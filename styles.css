@@ -72,6 +72,8 @@
   --chaojia-soft: #f8eae0;
   --feibao: #4c7a68;
   --feibao-soft: #e5f0ea;
+  --seven-habits: #8d3f3a;
+  --seven-habits-soft: #f5e5e1;
   --radius: 24px;
 }
 
@@ -403,6 +405,11 @@ ul {
 .feibao {
   --accent: var(--feibao);
   --accent-soft: var(--feibao-soft);
+}
+
+.seven-habits {
+  --accent: var(--seven-habits);
+  --accent-soft: var(--seven-habits-soft);
 }
 
 .card-top {
