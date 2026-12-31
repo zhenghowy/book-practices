@@ -74,6 +74,10 @@
   --feibao-soft: #e5f0ea;
   --seven-habits: #8d3f3a;
   --seven-habits-soft: #f5e5e1;
+  --time-friend: #35646e;
+  --time-friend-soft: #e3eef0;
+  --road-less: #7a4661;
+  --road-less-soft: #f3e7ec;
   --radius: 24px;
 }
 
@@ -410,6 +414,16 @@ ul {
 .seven-habits {
   --accent: var(--seven-habits);
   --accent-soft: var(--seven-habits-soft);
+}
+
+.time-friend {
+  --accent: var(--time-friend);
+  --accent-soft: var(--time-friend-soft);
+}
+
+.road-less {
+  --accent: var(--road-less);
+  --accent-soft: var(--road-less-soft);
 }
 
 .card-top {
